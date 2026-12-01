@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidit Patel Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a program manager's portfolio, calm and exact
+   IDEA a delivery roadmap: milestones on one route, each with its measured outcome
+   PICTURE the career route across the top band, stations carrying real results
+   COLOUR oxford blue band, white panels, magenta for results
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT laptop: title band over the full-width route; phone: route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0e1630,#e9ecf5);--mute:light-dark(#4a5470,#a9b1c7);--band:#0b1f4b;--band2:light-dark(#13306e,#0d2259);--panel:light-dark(#f3f5fa,#0f1b3d);--line:light-dark(#d9deea,#22305a);--acc:#e0115f;--acc2:light-dark(#fde7ef,#3a0c22)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+nav b{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;margin-right:auto;font-size:17px}
+nav a{text-decoration:none;font-size:15px;opacity:.85;padding:6px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:var(--band);color:#fff;padding-top:clamp(28px,4vw,56px)}
+.hero h1{font-size:clamp(36px,5vw,58px);font-weight:800;max-width:22ch}
+.lede{font-size:clamp(17px,1.6vw,19px);color:#cfd7ee;max-width:70ch;margin-top:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.p{background:var(--acc);color:#fff}
+.btn.s{border:1.5px solid #6f83b8;color:#fff}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.meta{margin-top:14px;color:#aab6d8;font-size:15px}
+.route{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:clamp(36px,5vw,60px);padding-top:30px}
+.route::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;background:linear-gradient(90deg,#3a5596,#e0115f);border-radius:2px}
+.stop{position:relative;background:var(--band2);border:1px solid #2a4588;border-radius:8px;padding:16px 14px 14px;color:#fff}
+.stop::before{content:"";position:absolute;top:-28px;left:14px;width:18px;height:18px;border-radius:50%;background:var(--band);border:4px solid #8fa3d6}
+.stop.now::before{border-color:var(--acc);background:var(--acc)}
+.yr{font-size:13px;color:#aab6d8;white-space:nowrap}
+.stop h3{font-size:16px;margin-top:4px}
+.org{font-size:14px;color:#cfd7ee}
+.big{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;font-size:clamp(26px,2.6vw,34px);color:#ff5d97;line-height:1;margin-top:12px;white-space:nowrap}
+.cap{font-size:13.5px;color:#cfd7ee;margin-top:4px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 48px;align-items:end;margin-bottom:32px}
+.sec-head p{color:var(--mute);max-width:60ch}
+.cases{display:grid;gap:22px}
+.case{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,3vw,32px)}
+.case .tag{font-size:14px;color:var(--mute)}
+.case h3{font-size:clamp(21px,2.2vw,26px);margin:4px 0 12px}
+.case ul{margin:12px 0 0;padding-left:20px}
+.case li{margin:6px 0}
+.res{display:grid;gap:14px;align-content:start}
+.res h4{margin:0 0 2px;font:600 15px "Red Hat Text",system-ui,sans-serif;color:var(--mute)}
+.pair{display:grid;grid-template-columns:4.2em minmax(0,1fr) 4.6em;gap:8px;align-items:center;font-size:14px}
+.bar{height:14px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:#7d8fbf}
+.bar.a i{background:var(--acc)}
+.pair b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat{display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}
+.stat strong{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;font-size:30px;color:var(--acc);white-space:nowrap;line-height:1}
+.stat span{font-size:14.5px;color:var(--mute)}
+.method{background:var(--band);color:#fff}
+.method .sec-head p{color:#cfd7ee}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.step{background:var(--band2);border:1px solid #2a4588;border-radius:8px;padding:18px 16px}
+.step h3{font-size:18px}
+.step p{font-size:14.5px;color:#cfd7ee;margin-top:8px}
+.step .art{margin-top:12px;font-size:13.5px;color:#ff8db5}
+.builds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.build{border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--bg)}
+.build svg{width:100%;height:120px;display:block;margin-bottom:14px;border-radius:6px;background:var(--panel)}
+.build p{color:var(--mute);font-size:15.5px;margin-top:8px}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.kit h3{font-size:18px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;background:var(--panel)}
+.edu li{margin:6px 0}
+.edu{padding-left:18px;margin:0}
+.contact{background:var(--acc);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.contact p{color:#ffe3ee;margin-top:10px}
+.addr{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700;font-size:clamp(20px,2.4vw,28px);overflow-wrap:anywhere}
+.contact .btn{background:#fff;color:#8c0a3b}
+.contact .btn.s{background:transparent;color:#fff;border-color:#ffd0e1}
+#copied{font-size:14px;min-height:20px;margin-top:8px;color:#fff}
+footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.route::before{display:none}.stop::before{top:-26px}}
+@media(max-width:820px){.case,.sec-head,.contact .wrap{grid-template-columns:minmax(0,1fr)}.builds,.kit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a{font-size:14px}.route{grid-template-columns:minmax(0,1fr);row-gap:14px;padding-top:0;padding-left:30px}.route::before{display:block;left:8px;right:auto;top:0;bottom:0;width:4px;height:auto;background:linear-gradient(180deg,#3a5596,#e0115f)}.stop::before{top:18px;left:-30px}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.stop.now::before{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(224,17,95,.25)}}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Vidit Patel</b><a href="#work">Work</a><a href="#method">How I run programs</a><a href="#built">Things I've built</a><a href="#kit">Toolkit</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <h1>Technical Program Manager who gets platforms adopted, not just launched</h1>
+    <p class="lede">Seven-plus years running enterprise technology programs from intake to go-live and beyond, at TxDOT, VMware and in regulated manufacturing. I sit between business stakeholders, engineering, QA and vendors, and I measure success by what people actually use six months later.</p>
+    <div class="cta">
+      <a class="btn p" href="mailto:viditp.work@gmail.com">Email me</a>
+      <a class="btn s" href="https://www.linkedin.com/in/vidit1812">LinkedIn</a>
+    </div>
+    <p class="meta">Austin, TX · open to remote (US) and Austin hybrid · viditp.work@gmail.com</p>
+
+    <div class="route" aria-label="Career route with outcomes">
+      <div class="stop"><span class="yr">2016–2017</span><h3>Grad Research &amp; Lab Manager</h3><div class="org">UT Arlington</div><div class="big">12</div><div class="cap">research assistants coordinated on a DEA-funded project</div></div>
+      <div class="stop"><span class="yr">2017–2019</span><h3>Process Engineer</h3><div class="org">Premier Research Labs</div><div class="big">85%+</div><div class="cap">faster machine changeovers in a GMP plant</div></div>
+      <div class="stop"><span class="yr">2019–2020</span><h3>Lead Engineer</h3><div class="org">Premier Research Labs</div><div class="big">2×+</div><div class="cap">warehouse storage capacity from a new rack layout</div></div>
+      <div class="stop"><span class="yr">2020–2022</span><h3>Engineering Program Manager</h3><div class="org">Premier Research Labs</div><div class="big">Lean</div><div class="cap">operating model and reporting cadence for capital and tech programs</div></div>
+      <div class="stop"><span class="yr">2022–2024</span><h3>Technical Program Manager</h3><div class="org">VMware</div><div class="big">98%</div><div class="cap">adoption of a new contract platform within six months</div></div>
+      <div class="stop now"><span class="yr">2025–2026</span><h3>Project Manager / TPO</h3><div class="org">TxDOT</div><div class="big">5+</div><div class="cap">technical applications in flight at once</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="sec-head"><h2>Selected programs</h2><p>Three programs, three settings: a global software company, a state agency, and a regulated manufacturing floor. Same job each time: get the plan straight, get the right people in the room, and make the change stick.</p></div>
+    <div class="cases">
+
+      <article class="case">
+        <div>
+          <span class="tag">VMware · Technical Program Manager &amp; Technical Product Owner</span>
+          <h3>Rolling out a contract lifecycle platform people actually use</h3>
+          <p>VMware moved its contracting onto the ONIT Contract Lifecycle Management platform. I owned it from requirements through UAT, go-live and stabilization, as both program lead and product owner.</p>
+          <ul>
+            <li>Aligned developers, Legal, Privacy, Data Integration, Sourcing and business leaders on one set of requirements and integrated workflows.</li>
+            <li>Ran UAT cycles and sign-off, then kept structured feedback loops going after launch.</li>
+            <li>Built training, quick-reference guides and workflow fixes based on where tickets were coming from.</li>
+            <li>Owned adoption metrics, dashboards, A/B tests, release planning and executive reporting, using Prosci ADKAR and Agile practices.</li>
+          </ul>
+        </div>
+        <div class="res">
+          <h4>Support tickets, share of activity</h4>
+          <div class="pair"><span>Before</span><div class="bar"><i style="width:100%"></i></div><b>~30%</b></div>
+          <div class="pair"><span>After</span><div class="bar a"><i style="width:16%"></i></div><b>&lt;5%</b></div>
+          <div class="stat"><strong>98%</strong><span>adoption within six months of go-live</span></div>
+          <div class="stat"><strong>30%+</strong><span>improvement in contract efficiency</span></div>
+          <div class="stat"><strong>100%</strong><span>post-implementation stakeholder engagement</span></div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <span class="tag">TxDOT · Project Manager &amp; Technical Product Owner</span>
+          <h3>Running IT modernization across a state agency</h3>
+          <p>End-to-end delivery for enterprise IT modernization projects, with architecture, infrastructure, security, application, vendor, executive and business stakeholders all in the mix.</p>
+          <ul>
+            <li>Technical Product Owner for the Smartsheet implementation: UAT cycles, sprint planning, security and systems approvals, licensing and access readiness, team enablement and workflow automation.</li>
+            <li>Change and rollout planning across concurrent DevSecOps and infrastructure work: GitLab migration, Atlassian Gov Cloud, Veracode, SonarQube, data governance, OneDrive, Windows 11 and network modernization.</li>
+            <li>Project plans, RAID logs, dependency trackers and KPI reporting, with regular executive updates.</li>
+            <li>Intake through transition to operational support, with governance and compliance built in.</li>
+          </ul>
+        </div>
+        <div class="res">
+          <h4>Programs coordinated in parallel</h4>
+          <div class="chips"><span>Smartsheet</span><span>GitLab migration</span><span>Atlassian Gov Cloud</span><span>Veracode</span><span>SonarQube</span><span>Data governance</span><span>OneDrive</span><span>Windows 11</span><span>Network modernization</span></div>
+          <div class="stat"><strong>5+</strong><span>technical applications in flight at once</span></div>
+          <div class="stat"><strong>2</strong><span>enterprise platforms owned as Technical Product Owner across my career</span></div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <span class="tag">Premier Research Labs · Process Engineer to Engineering Program Manager</span>
+          <h3>Turning a GMP manufacturing floor into a measured operation</h3>
+          <p>Five years moving from process engineering to running the program portfolio: capital, technology, hardware deployment and operations initiatives, from sourcing through installation, commissioning and readiness.</p>
+          <ul>
+            <li>Led process modernization with SPC, OEE, Lean Six Sigma, validation and factory acceptance testing, with formal sign-off before production release.</li>
+            <li>Set up an operating model and reporting cadence using Kaizen, 5S, standardized work, huddles and PDCA.</li>
+            <li>Designed a warehouse rack layout that more than doubled storage and fed one-, three- and five-year expansion plans.</li>
+            <li>Mentored and coached a team of five engineers.</li>
+          </ul>
+        </div>
+        <div class="res">
+          <h4>Change-parts washing time</h4>
+          <div class="pair"><span>Before</span><div class="bar"><i style="width:100%"></i></div><b>7 hrs</b></div>
+          <div class="pair"><span>After</span><div class="bar a"><i style="width:43%"></i></div><b>3 hrs</b></div>
+          <div class="stat"><strong>85%+</strong><span>reduction in machine changeover time, 75% efficiency gain</span></div>
+          <div class="stat"><strong>~$350K</strong><span>estimated annual savings across the two improvements ($150K + $200K)</span></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="band method" id="method">
+  <div class="wrap">
+    <div class="sec-head"><h2>How I run a program</h2><p>Agile, Waterfall or a hybrid of the two, depending on what the work needs. The tools change; this sequence doesn't.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Intake &amp; scope</h3><p>Pin down goals, scope and deliverables with stakeholders and senior management before anyone builds.</p><div class="art">Charter · stakeholder map · impact assessment</div></div>
+      <div class="step"><h3>Plan</h3><p>Plans that show dependencies and risk, not just dates, plus resourcing everyone has agreed to.</p><div class="art">Project plan · RAID log · dependency tracker</div></div>
+      <div class="step"><h3>Deliver</h3><p>Sprint planning and ceremonies, vendor and third-party coordination, issues resolved before they turn into escalations.</p><div class="art">Jira · Smartsheet · status reporting</div></div>
+      <div class="step"><h3>Test &amp; launch</h3><p>UAT that business users own, with clear sign-off criteria and a go-live checklist.</p><div class="art">UAT plan · sign-off · release plan</div></div>
+      <div class="step"><h3>Adopt</h3><p>Training, quick-reference guides and feedback loops, tracked with real adoption numbers.</p><div class="art">ADKAR · adoption dashboard · exec readout</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="built">
+  <div class="wrap">
+    <div class="sec-head"><h2>Things I've built</h2><p>Personal apps I designed and built with AI-assisted coding. They keep my hands-on skills current: data modeling, dashboards, prompt engineering and shipping small products end to end.</p></div>
+    <div class="builds">
+      <div class="build">
+        <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-width="3"><path d="M10 95 L55 80 L95 86 L140 60 L185 66 L230 38 L290 28" stroke="#e0115f"/><path d="M10 100 L290 100" stroke="#7d8fbf" stroke-width="1.5"/></g><g fill="#7d8fbf"><rect x="20" y="104" width="22" height="10" rx="2"/><rect x="60" y="104" width="22" height="10" rx="2"/><rect x="100" y="104" width="22" height="10" rx="2"/></g></svg>
+        <h3>Portfolio tracker &amp; dashboard</h3>
+        <p>A React app for tracking my own investment portfolio: structured trade records, performance dashboards, and tagging that turns mistakes into categories I can review and learn from.</p>
+      </div>
+      <div class="build">
+        <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><g fill="#7d8fbf"><rect x="14" y="20" width="60" height="18" rx="4"/><rect x="14" y="48" width="96" height="18" rx="4"/><rect x="14" y="76" width="40" height="18" rx="4"/></g><g fill="#e0115f"><circle cx="230" cy="60" r="34" opacity=".18"/><circle cx="230" cy="60" r="20"/></g></svg>
+        <h3>Baby tracker</h3>
+        <p>An app for logging and reviewing a baby's daily routine in one place.</p>
+      </div>
+      <div class="build">
+        <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-width="10" stroke-linecap="round"><circle cx="70" cy="60" r="36" stroke="#7d8fbf" opacity=".35"/><path d="M70 24 A36 36 0 1 1 36 72" stroke="#e0115f"/></g><g fill="#7d8fbf"><rect x="150" y="70" width="18" height="30" rx="3"/><rect x="180" y="50" width="18" height="50" rx="3"/><rect x="210" y="40" width="18" height="60" rx="3"/><rect x="240" y="58" width="18" height="42" rx="3"/></g></svg>
+        <h3>Health &amp; fitness tracker</h3>
+        <p>An app for tracking health and fitness habits and progress over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kit" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="sec-head"><h2>Toolkit</h2><p>What I bring to a program team on day one.</p></div>
+    <div class="kit">
+      <div><h3>Delivery</h3><div class="chips"><span>Full project lifecycle</span><span>Agile / Scrum</span><span>Agile–Waterfall hybrid</span><span>Sprint planning</span><span>UAT leadership</span><span>RAID &amp; risk</span><span>Release planning</span><span>Vendor coordination</span><span>Governance &amp; compliance</span></div></div>
+      <div><h3>Change &amp; adoption</h3><div class="chips"><span>Prosci ADKAR</span><span>Training &amp; enablement</span><span>Adoption metrics</span><span>A/B testing</span><span>Executive reporting</span><span>Lean Six Sigma</span><span>Kaizen · PDCA</span></div></div>
+      <div><h3>Tools</h3><div class="chips"><span>Jira</span><span>Smartsheet</span><span>MS Project</span><span>Visio</span><span>Power BI</span><span>Tableau</span><span>SQL</span><span>R</span><span>Excel</span><span>Miro</span><span>ClickUp</span><span>GenAI tools</span></div></div>
+    </div>
+    <div class="kit" style="margin-top:36px">
+      <div><h3>Education</h3><ul class="edu"><li>M.S., Industrial Engineering, University of Texas at Arlington</li><li>B.E., Mechanical Engineering, Gujarat Technological University</li></ul></div>
+      <div style="grid-column:span 2"><h3>Certifications &amp; training</h3><ul class="edu"><li>Six Sigma Green Belt and Black Belt</li><li>Toyota Production Systems training</li><li>Process Validation for Medical Device (ASQ)</li><li>Product Management course, LinkedIn Learning</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Looking for a TPM, PM or Technical Product Owner?</h2>
+      <p>I'm open to full-time roles, remote in the US or hybrid in Austin. The fastest way to reach me is email.</p>
+    </div>
+    <div>
+      <div class="addr">viditp.work@gmail.com</div>
+      <div class="cta">
+        <button class="btn" id="copy" type="button">Copy email</button>
+        <a class="btn s" href="https://www.linkedin.com/in/vidit1812">LinkedIn profile</a>
+      </div>
+      <div id="copied" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">Vidit Patel · Austin, TX</div></footer>
+<script>
+{
+  const b=document.getElementById('copy'),m=document.getElementById('copied');
+  b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('viditp.work@gmail.com');m.textContent='Email copied.';}catch(e){m.textContent='Copy blocked here. The address is shown above.';}});
+}
+</script>
+</body>
+</html>
